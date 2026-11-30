@@ -29,4 +29,14 @@ export interface IAuthService {
     data: { accountNumber: string; ifscCode: string; beneficiaryName: string },
     options?: RequestOptions
   ): Promise<{ message: string }>;
+  verifyOwnerKyc(
+    data: { aadhaarNumber: string },
+    options?: RequestOptions
+  ): Promise<{ message: string }>;
+  initiateDigiLocker(options?: RequestOptions): Promise<{ redirectUrl: string; requestId: string }>;
+  verifyDigiLocker(
+    data: { code: string; state: string; requestId: string },
+    options?: RequestOptions
+  ): Promise<{ message: string; aadhaarData: { name: string; dob: string; address: string } }>;
+  getKycStatus(options?: RequestOptions): Promise<{ kycStatus: string; rejectionReason?: string; payoutEnabled: boolean }>;
 }

@@ -77,6 +77,28 @@ export class AuthService extends BaseService implements IAuthService {
         return this.post<{ message: string }, typeof data>('/owner/link-bank-account', data, options);
     }
 
+    verifyOwnerKyc(
+        data: { aadhaarNumber: string },
+        options?: RequestOptions
+    ): Promise<{ message: string }> {
+        return this.post<{ message: string }, typeof data>('/owner/verify-kyc', data, options);
+    }
+
+    initiateDigiLocker(options?: RequestOptions): Promise<{ redirectUrl: string; requestId: string }> {
+        return this.post<{ redirectUrl: string; requestId: string }, undefined>('/digilocker/initiate', undefined, options);
+    }
+
+    verifyDigiLocker(
+        data: { code: string; state: string; requestId: string },
+        options?: RequestOptions
+    ): Promise<{ message: string; aadhaarData: { name: string; dob: string; address: string } }> {
+        return this.post<{ message: string; aadhaarData: { name: string; dob: string; address: string } }, typeof data>('/digilocker/verify', data, options);
+    }
+
+    getKycStatus(options?: RequestOptions): Promise<{ kycStatus: string; rejectionReason?: string; payoutEnabled: boolean }> {
+        return this.get<{ kycStatus: string; rejectionReason?: string; payoutEnabled: boolean }>('/kyc-status', options);
+    }
+
     static create(serviceOptions: BaseServiceOptions) {
         return new AuthService(serviceOptions);
     }

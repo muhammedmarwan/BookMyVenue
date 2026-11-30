@@ -25,6 +25,11 @@ export const completeProfileSchema = z.object({
             const age = getAge(new Date(val))
             return age >= 18
         }, 'You must be at least 18 years old'),
+    phone: z
+        .string()
+        .trim()
+        .min(1, 'Phone number is required')
+        .regex(/^\+?[1-9]\d{1,14}$/, 'Please enter a valid phone number (e.g. +919876543210)'),
     password: z
         .string()
         .min(8, 'Password must be at least 8 characters')

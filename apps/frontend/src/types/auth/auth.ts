@@ -27,6 +27,8 @@ export interface AuthUser {
   firstName?: string;
   lastName?: string;
   role?: string;
+  digilockerVerified?: boolean;
+  digilockerVerifiedAt?: string | null;
 }
 
 export interface AuthResponse {

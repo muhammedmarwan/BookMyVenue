@@ -23,30 +23,33 @@ export function EmailStep({ initialEmail, onSent }: EmailStepProps) {
 
     return (
         <>
-            <DialogHeader>
-                <DialogTitle>Log in or sign up</DialogTitle>
-                <DialogDescription>
-                    We'll send a verification code to your email.
+            <DialogHeader className="text-center">
+                <DialogTitle className="text-xl font-bold text-foreground">Welcome to BookMyVenue</DialogTitle>
+                <DialogDescription className="text-xs text-muted-foreground">
+                    Enter your email to sign in or create a luxury venue account.
                 </DialogDescription>
             </DialogHeader>
 
-            <form action={action} className="space-y-4">
-                <Input
-                    name="email"
-                    type="email"
-                    placeholder="Enter your email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    autoFocus
-                />
+            <form action={action} className="space-y-4 mt-2">
+                <div className="space-y-1.5">
+                    <Input
+                        name="email"
+                        type="email"
+                        placeholder="name@example.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        autoFocus
+                        className="h-11 rounded-xl bg-background border-border/80 focus-visible:border-accent focus-visible:ring-accent/30 text-sm"
+                    />
+                </div>
 
                 {state && !state.success && (
-                    <p className="text-sm text-red-500">{state.error}</p>
+                    <p className="text-xs text-destructive font-medium text-center">{state.error}</p>
                 )}
 
-                <Button type="submit" className="w-full" disabled={isPending}>
-                    {isPending ? 'Sending...' : 'Continue'}
+                <Button type="submit" variant="default" className="w-full h-11 rounded-xl font-bold shadow-md" disabled={isPending}>
+                    {isPending ? 'Sending Verification Code...' : 'Continue with Email'}
                 </Button>
             </form>
         </>

@@ -1,3 +1,5 @@
+import { config } from '@/lib/config';
+
 export async function getClientAuthToken(): Promise<string | null> {
   // Try to get token from localStorage or other client-side storage
   if (typeof window !== 'undefined') {
@@ -9,7 +11,11 @@ export async function getClientAuthToken(): Promise<string | null> {
 export async function authRefreshToken(): Promise<{ token: string }> {
   // Make a request to the refresh endpoint to get a new token
   try {
-    const res = await fetch('/api/auth/refresh', {
+    const url = typeof window === 'undefined'
+      ? `${config.apiUrl}/auth/refresh`
+      : '/api/auth/refresh';
+
+    const res = await fetch(url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

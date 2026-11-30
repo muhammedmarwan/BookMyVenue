@@ -8,7 +8,7 @@ import { EmailStep } from './email-step'
 import { OtpStep } from './otp-step'
 import { ProfileStep } from './profile-step'
 import type { Step } from '@/types'
-import { useAuthStore } from '@/state/auth/provider'
+import { Sparkles } from 'lucide-react'
 
 export default function AuthModal() {
   const { activeModal, closeModal } = useModal()
@@ -19,8 +19,6 @@ export default function AuthModal() {
 
   const isOpen = activeModal === 'login'
 
-  const setUser = useAuthStore((state) => state.setUser);
-
   function resetAndClose() {
     setStep('email')
     setEmail('')
@@ -28,7 +26,6 @@ export default function AuthModal() {
   }
 
   function goToDashboard() {
-    // setUser(true);
     resetAndClose()
     router.push('/')
     router.refresh()
@@ -36,16 +33,16 @@ export default function AuthModal() {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && resetAndClose()}>
-      <DialogContent className="sm:max-w-sm max-h-[85vh] overflow-y-auto">
-        <div className="flex justify-center pb-2">
+      <DialogContent className="sm:max-w-sm max-h-[85vh] overflow-y-auto rounded-3xl border-border p-6 shadow-2xl">
+        <div className="flex justify-center items-center gap-2 pb-2">
+          <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center text-accent shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 fill-accent" />
+          </div>
           <span className="text-xl font-extrabold tracking-tight text-foreground">
             book<span className="text-accent">my</span>venue
           </span>
         </div>
 
-        {/* key={step} ensures each step mounts fresh — no stale
-            useActionState/error carried over from a previous step
-            or a previous attempt at the same step. */}
         {step === 'email' && (
           <EmailStep
             key="email"

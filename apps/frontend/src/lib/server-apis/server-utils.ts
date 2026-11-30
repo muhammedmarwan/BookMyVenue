@@ -6,16 +6,7 @@ import { apiClient } from '../utils/api-client';
 import { ApiResponse } from '@/types/api-response';
 import { AuthResponse } from '@/types/auth/auth';
 import { sleep } from '../utils/index';
-
-const flightMap = new Map<string, Promise<any>>();
-export function singleFlight<T>(key: string, fn: () => Promise<T>): Promise<T> {
-    if (flightMap.has(key)) {
-        return flightMap.get(key) as Promise<T>;
-    }
-    const promise = fn().finally(() => flightMap.delete(key));
-    flightMap.set(key, promise);
-    return promise;
-}
+import { singleFlight } from './single-flight';
 
 export async function getCookieFromServer(name: string): Promise<string | undefined> {
     const cookieStore = await cookies();

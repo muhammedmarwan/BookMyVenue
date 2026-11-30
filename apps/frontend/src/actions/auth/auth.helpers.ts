@@ -19,6 +19,7 @@ export const extractProfile = (fd: FormData) => ({
     firstName: fd.get('firstName'),
     lastName: fd.get('lastName'),
     dob: fd.get('dob'),
+    phone: fd.get('phone'),
     password: fd.get('password'),
 })
 

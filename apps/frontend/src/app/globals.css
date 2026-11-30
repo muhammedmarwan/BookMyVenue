@@ -49,82 +49,144 @@
 }
 
 :root {
+  /* Core Luxury Palette: Midnight Blue #1A2B4C, Champagne Gold #D4AF37, Pearl White #FDFDFD */
   --background: #FDFDFD;
   --foreground: #1A2B4C;
-  --card: #FDFDFD;
+  
+  --card: #FFFFFF;
   --card-foreground: #1A2B4C;
-  --popover: #FDFDFD;
+  
+  --popover: #FFFFFF;
   --popover-foreground: #1A2B4C;
+  
   --primary: #1A2B4C;
   --primary-foreground: #FDFDFD;
-  --secondary: #E5EBF4;
+  
+  --secondary: #F3F6FA;
   --secondary-foreground: #1A2B4C;
-  --muted: #F4F6F9;
+  
+  --muted: #F7F9FB;
   --muted-foreground: #5E6D82;
+  
   --accent: #D4AF37;
   --accent-foreground: #1A2B4C;
+  
   --destructive: #C53030;
-  --border: #D1DBE8;
-  --input: #D1DBE8;
-  --ring: #1A2B4C;
+  --destructive-foreground: #FFFFFF;
+  
+  --border: #E5EAF2;
+  --input: #E5EAF2;
+  --ring: #D4AF37;
+  
   --chart-1: #1A2B4C;
   --chart-2: #D4AF37;
-  --chart-3: #2A4B8C;
-  --chart-4: #4A5568;
-  --chart-5: #8C9BB4;
-  --radius: 0.625rem;
-  --sidebar: #FDFDFD;
+  --chart-3: #2A4575;
+  --chart-4: #8C711C;
+  --chart-5: #A3B3CA;
+  
+  --radius: 0.75rem;
+  
+  --sidebar: #FFFFFF;
   --sidebar-foreground: #1A2B4C;
   --sidebar-primary: #1A2B4C;
   --sidebar-primary-foreground: #FDFDFD;
-  --sidebar-accent: #E5EBF4;
+  --sidebar-accent: #F3F6FA;
   --sidebar-accent-foreground: #1A2B4C;
-  --sidebar-border: #D1DBE8;
-  --sidebar-ring: #1A2B4C;
+  --sidebar-border: #E5EAF2;
+  --sidebar-ring: #D4AF37;
 }
 
 .dark {
-  --background: #0D1527;
+  --background: #0B1220;
   --foreground: #FDFDFD;
-  --card: #16223F;
+  
+  --card: #111B30;
   --card-foreground: #FDFDFD;
-  --popover: #16223F;
+  
+  --popover: #111B30;
   --popover-foreground: #FDFDFD;
-  --primary: #2D4B85;
+  
+  --primary: #1A2B4C;
   --primary-foreground: #FDFDFD;
-  --secondary: #1E2E54;
+  
+  --secondary: #17243F;
   --secondary-foreground: #FDFDFD;
-  --muted: #1E2E54;
-  --muted-foreground: #8C9BB4;
+  
+  --muted: #15223C;
+  --muted-foreground: #8FA2BC;
+  
   --accent: #D4AF37;
-  --accent-foreground: #0D1527;
+  --accent-foreground: #0B1220;
+  
   --destructive: #E53E3E;
-  --border: #223560;
-  --input: #223560;
+  --destructive-foreground: #FFFFFF;
+  
+  --border: #1E3156;
+  --input: #1E3156;
   --ring: #D4AF37;
+  
   --chart-1: #D4AF37;
-  --chart-2: #2D4B85;
-  --chart-3: #4A5568;
-  --chart-4: #8C9BB4;
-  --chart-5: #1E2E54;
-  --sidebar: #0B1020;
+  --chart-2: #3E639E;
+  --chart-3: #FDFDFD;
+  --chart-4: #8FA2BC;
+  --chart-5: #17243F;
+  
+  --sidebar: #080D17;
   --sidebar-foreground: #FDFDFD;
   --sidebar-primary: #D4AF37;
-  --sidebar-primary-foreground: #0D1527;
-  --sidebar-accent: #1E2E54;
+  --sidebar-primary-foreground: #080D17;
+  --sidebar-accent: #17243F;
   --sidebar-accent-foreground: #FDFDFD;
-  --sidebar-border: #223560;
+  --sidebar-border: #1E3156;
   --sidebar-ring: #D4AF37;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/40;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   html {
-    @apply font-sans;
+    @apply font-sans scroll-smooth;
   }
+}
+
+/* Luxury Styling Utilities */
+.gold-glow {
+  box-shadow: 0 4px 20px -2px rgba(212, 175, 55, 0.25);
+}
+
+.gold-glow-sm {
+  box-shadow: 0 2px 10px -1px rgba(212, 175, 55, 0.2);
+}
+
+.luxury-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px -10px rgba(26, 43, 76, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-card:hover {
+  box-shadow: 0 16px 36px -12px rgba(26, 43, 76, 0.09);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.gold-divider {
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+}
+
+.gold-badge {
+  background: rgba(212, 175, 55, 0.12);
+  color: #8C711C;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.dark .gold-badge {
+  background: rgba(212, 175, 55, 0.15);
+  color: #E6CA65;
+  border: 1px solid rgba(212, 175, 55, 0.3);
 }
